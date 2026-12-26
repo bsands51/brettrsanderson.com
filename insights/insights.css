@@ -13,7 +13,7 @@
 .insights-intro::before { content:""; position:absolute; inset:0 0 0 48%; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#192743 0%,#192743aa 35%,#19274333 100%),var(--ruri-art) right 46%/auto 168% no-repeat; opacity:.72; mask-image:linear-gradient(90deg,transparent,#000 28%); }
 .insights-masthead { max-width:740px; }
 .insights-intro h1 { font-family:var(--display); font-size:var(--cohesion-h1,clamp(39px,5.2vw,72px)); font-weight:600; letter-spacing:-.05em; line-height:1.08; margin:0; color:#f5f7fc; }
-.insights-intro p { border-top:1px solid #9db8dc60; padding-top:20px; margin:23px 0 0; color:#c8d7eb; font-size:clamp(17px,1.5vw,20px); line-height:1.6; max-width:64ch; text-wrap:balance; }
+.insights-intro p { margin:23px 0 0; color:#c8d7eb; font-size:clamp(17px,1.5vw,20px); line-height:1.6; max-width:64ch; text-wrap:balance; }
 .insights-index-content { padding-top:clamp(28px,3.4vw,48px); }
 .insights-feature { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:clamp(30px,5vw,76px); padding:clamp(24px,3vw,42px) 0; border-block:1px solid var(--line); }
 .insights-art { display:block; overflow:hidden; background:var(--surface-tint); aspect-ratio:1.28; }
@@ -52,25 +52,24 @@
 .insights-prose a { color:var(--accent); text-underline-offset:3px; }.insights-prose img { max-width:100%; height:auto; }.insights-prose pre { max-width:100%; overflow:auto; padding:18px; background:var(--surface-tint); font-size:15px; }.insights-prose blockquote { margin-inline:0; padding-left:24px; border-left:2px solid var(--line-strong); color:var(--muted); }.insights-prose table { display:block; overflow:auto; border-collapse:collapse; max-width:100%; }.insights-prose th,.insights-prose td { padding:10px; border:1px solid var(--line); text-align:left; }
 .insights-related { max-width:900px; margin:70px auto 0; }.insights-related .insights-entry { grid-template-columns:110px minmax(0,1fr) 44px; }
 @media (hover:hover) { .insights-art:hover img { transform:scale(1.025); }.insights-entry:hover .insights-arrow,.insights-read:hover .insights-arrow { transform:translateX(3px); }.insights-feature h2 a:hover,.insights-entry h3 a:hover { color:var(--accent); } }
-@media(max-width:680px) { .insights-intro { padding-block:40px; }.insights-intro::before { inset:0 0 0 24%; opacity:.33; }.insights-intro p { margin-top:18px; padding-top:16px; max-width:36ch; }.insights-feature { grid-template-columns:1fr; gap:24px; }.insights-feature h2 { margin-top:10px; }.insights-entry,.insights-related .insights-entry { grid-template-columns:82px minmax(0,1fr) 44px; gap:12px; padding:18px 0; }.insights-entry h3 { font-size:19px; }.insights-entry > .insights-arrow { font-size:20px; }.insights-entry .insights-deck { display:none; }.insights-entry .insights-category { font-size:12px; }.insights-entry .insights-reading { font-size:11px; }.insights-prose { font-size:17px; }.insights-cover { aspect-ratio:1.5; margin-bottom:30px; } }
+@media(max-width:680px) { .insights-intro { padding-block:40px; }.insights-intro::before { inset:0 0 0 24%; opacity:.33; }.insights-intro p { margin-top:18px; max-width:36ch; }.insights-feature { grid-template-columns:1fr; gap:24px; }.insights-feature h2 { margin-top:10px; }.insights-entry,.insights-related .insights-entry { grid-template-columns:82px minmax(0,1fr) 44px; gap:12px; padding:18px 0; }.insights-entry h3 { font-size:19px; }.insights-entry > .insights-arrow { font-size:20px; }.insights-entry .insights-deck { display:none; }.insights-entry .insights-category { font-size:12px; }.insights-entry .insights-reading { font-size:11px; }.insights-prose { font-size:17px; }.insights-cover { aspect-ratio:1.5; margin-bottom:30px; } }
 @media(prefers-reduced-motion:reduce) { .insights-art img,.insights-arrow { transition:none; } }
 
 /* Editorial subscription block, shared by the index and article template. */
-.insights-signup { border-top:1px solid var(--line); padding-block:clamp(34px,5vw,62px); }
-.insights-signup h2 { font-family:var(--display); font-size:clamp(28px,3.3vw,44px); font-weight:650; line-height:1.14; letter-spacing:-.045em; margin:0 0 12px; }
-.insights-signup p { color:var(--muted); font-size:clamp(17px,1.5vw,20px); line-height:1.6; margin:0 0 24px; }
+/* The shared contact band supplies the card, artwork, typography and action-column layout. */
+#subscribe { scroll-margin-top:110px; }
 /* Keep Kit's functional hooks, validation, spinner and required free-plan badge.
    Override its presentation locally, without touching shared site CSS. */
-#insights-kit-form { max-width:620px; margin:0; }
+#insights-kit-form { width:100%; max-width:100%; margin:0; }
 #insights-kit-form [data-style="clean"] { padding:0; }
-#insights-kit-form .formkit-fields[data-stacked] { display:flex; flex-wrap:nowrap; align-items:stretch; gap:12px; margin:0; }
-#insights-kit-form .formkit-field { flex:1 1 0; min-width:0; margin:0; }
+#insights-kit-form .formkit-fields[data-stacked] { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; margin:0; }
+#insights-kit-form .formkit-field { flex:0 0 auto; width:100%; min-width:0; margin:0; }
 .insights-signup-label { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-#insights-kit-form input.formkit-input { width:100%; min-width:0; min-height:52px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); padding:14px 16px; border-radius:5px; font:inherit; font-size:16px; }
+#insights-kit-form input.formkit-input { width:100%; min-width:0; min-height:50px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); padding:12px 16px; border-radius:var(--contact-cta-radius,8px); font:inherit; font-size:16px; }
 #insights-kit-form input.formkit-input::placeholder { color:var(--muted); opacity:1; }
-#insights-kit-form button.formkit-submit { position:relative; flex:0 0 auto; min-height:52px; margin:0; border:1px solid var(--midnight); background:var(--midnight); color:var(--white); font:inherit; font-weight:600; padding:0; border-radius:5px; white-space:nowrap; cursor:pointer; }
-#insights-kit-form button.formkit-submit > span { display:flex; align-items:center; justify-content:space-between; gap:22px; padding:14px 20px; background:transparent; }
-#insights-kit-form button.formkit-submit:hover { filter:brightness(1.12); }
+#insights-kit-form button.formkit-submit { position:relative; flex:0 0 auto; width:100%; min-height:50px; margin:0; border:1px solid var(--midnight); background:var(--midnight); color:var(--white); font:600 15px/1 var(--sans); padding:0; border-radius:var(--contact-cta-radius,8px); white-space:nowrap; cursor:pointer; }
+#insights-kit-form button.formkit-submit > span { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:0 16px; background:transparent; }
+@media(hover:hover) { #insights-kit-form button.formkit-submit:hover { background:var(--lapis); border-color:var(--lapis); } #insights-kit-form button.formkit-submit:hover .contact-arrow { transform:translateX(3px); } }
 #insights-kit-form button.formkit-submit:disabled { cursor:wait; }
 #insights-kit-form :is(input,button):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 #insights-kit-form .formkit-powered-by-convertkit-container { margin:4px 0 0; justify-content:flex-end; }
@@ -81,5 +80,5 @@
 #insights-kit-form .formkit-alert-success { color:var(--ink); background:var(--surface-tint); border-color:var(--line); }
 /* Kit replaces the form with this content for returning subscribers. */
 #insights-kit-form .seva-custom-content, .insights-signup .seva-custom-content { max-width:620px; padding:12px; margin:0; background:var(--surface-tint); color:var(--ink); border:1px solid var(--line); border-radius:5px; font-size:15px; line-height:1.5; text-align:left; mix-blend-mode:normal; }
-@media(max-width:480px) { #insights-kit-form .formkit-fields[data-stacked] { flex-direction:column; gap:10px; } #insights-kit-form button.formkit-submit { width:100%; } }
+@media(max-width:680px) { #insights-kit-form input.formkit-input, #insights-kit-form button.formkit-submit { min-height:52px; } #insights-kit-form button.formkit-submit > span { min-height:50px; } }
 @media(prefers-reduced-motion:reduce) { #insights-kit-form .formkit-spinner > div { animation:none; } }
