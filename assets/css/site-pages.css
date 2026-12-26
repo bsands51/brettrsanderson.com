@@ -525,7 +525,10 @@
 /* Contact: three-button action stack */
 
 #contact .contact-actions {
-  width: 270px;
+  --contact-cta-width: 320px;
+  --contact-cta-radius: 8px;
+  --contact-divider-height: 26px;
+  width: var(--contact-cta-width);
   max-width: 100%;
   gap: 12px;
   margin-top: 0;
@@ -931,7 +934,8 @@
   gap: 0;
   min-height: 50px;
   border: 1px solid var(--midnight);
-  border-radius: 5px;
+  border-radius: var(--contact-cta-radius);
+  --contact-divider-color: rgba(255,255,255,.19);
   background: var(--midnight);
 }
 
@@ -943,12 +947,11 @@
 }
 
 #contact:not(.consulting-contact) .contact-actions .contact-email-actions .button-dark {
-  border-radius: 4px 0 0 4px;
+  border-radius: calc(var(--contact-cta-radius) - 1px) 0 0 calc(var(--contact-cta-radius) - 1px);
 }
 
 #contact:not(.consulting-contact) .contact-actions .contact-email-actions .copy-email {
-  border-left: 1px solid rgba(255,255,255,.28);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 calc(var(--contact-cta-radius) - 1px) calc(var(--contact-cta-radius) - 1px) 0;
 }
 
 #contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email):focus-visible {
@@ -975,6 +978,36 @@
   #contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
     min-height: 50px;
   }
+}
+
+/* Shared contact controls: soft corners and an inset split divider. */
+#contact.contact-standard .contact-actions :is(.meeting-contact,.newsletter-contact,.linkedin-contact) {
+  border-radius: var(--contact-cta-radius);
+}
+
+#contact.contact-standard .contact-actions :is(.button-dark,.copy-email,.meeting-contact,.newsletter-contact,.linkedin-contact) {
+  align-items: center;
+}
+
+#contact.contact-standard .contact-actions .contact-email-actions .button-dark {
+  padding-inline: 16px;
+}
+
+#contact.contact-standard .contact-actions .contact-email-actions .copy-email {
+  position: relative;
+}
+
+#contact.contact-standard .contact-actions .contact-email-actions .copy-email::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: var(--contact-divider-height);
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: var(--contact-divider-color);
+  pointer-events: none;
 }
 
 /* Global footer: horizontal navigation and a separate credit stack. */

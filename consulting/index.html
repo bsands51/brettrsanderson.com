@@ -42,7 +42,7 @@
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link href="/assets/css/site.css?v=19" rel="stylesheet">
-  <link href="/assets/css/site-pages.css?v=13" rel="stylesheet">
+  <link href="/assets/css/site-pages.css?v=14" rel="stylesheet">
   <style>
     /* Consulting-only layout. All shared brand, nav, footer and contact rules stay in the existing stylesheets. */
     .consulting-main { font-family: var(--sans); }
@@ -465,12 +465,6 @@
   gap: 12px;
 }
 
-@media (min-width: 1001px) {
-  #contact.consulting-contact .contact-actions {
-    width: 350px;
-  }
-}
-
 #contact.consulting-contact .contact-actions .meeting-contact {
   background: var(--midnight);
   border-color: var(--midnight);
@@ -482,7 +476,8 @@
   gap: 0;
   min-height: 50px;
   border: 1px solid var(--line-strong);
-  border-radius: 5px;
+  border-radius: var(--contact-cta-radius);
+  --contact-divider-color: var(--line);
   background: var(--surface);
 }
 
@@ -494,12 +489,11 @@
 }
 
 #contact.consulting-contact .contact-actions .contact-email-actions .button-dark {
-  border-radius: 4px 0 0 4px;
+  border-radius: calc(var(--contact-cta-radius) - 1px) 0 0 calc(var(--contact-cta-radius) - 1px);
 }
 
 #contact.consulting-contact .contact-actions .contact-email-actions .copy-email {
-  border-left: 1px solid var(--line-strong);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 calc(var(--contact-cta-radius) - 1px) calc(var(--contact-cta-radius) - 1px) 0;
 }
 
 #contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email):focus-visible {
@@ -523,8 +517,8 @@
   min-width: 0;
   min-height: 50px;
   height: auto;
-  padding: 0 12px;
-  gap: 7px;
+  padding: 0 16px;
+  gap: 6px;
 }
 
 #contact.consulting-contact .contact-secondary-actions .contact-button-label {
