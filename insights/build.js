@@ -6,7 +6,7 @@ import { marked } from 'marked';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = 'https://www.brettrsanderson.com';
 const sitePages = ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html'];
-const intro = 'Original perspectives and practical frameworks on product marketing, advertising technology, go-to-market strategy and the evolving role of AI';
+const intro = 'Original perspectives, analysis and practical frameworks on product marketing, advertising technology, go-to-market strategy and AI-enabled work';
 const read = (p) => fs.readFileSync(path.join(root,p),'utf8');
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jsonScript = (o) => JSON.stringify(o).replace(/</g,'\\u003c');
