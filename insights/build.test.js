@@ -27,7 +27,11 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
     assert.match(source,/class="newsletter-contact" href="\/insights\/#subscribe" aria-label="Subscribe to newsletter"/);
     assert.doesNotMatch(source,/class="meeting-contact"/);
   }
-  assert.match(fs.readFileSync('dist/consulting/index.html','utf8'),/class="meeting-contact"/);
+  const consulting=fs.readFileSync('dist/consulting/index.html','utf8');
+  assert.match(consulting,/class="meeting-contact"/);
+  assert.match(consulting,/class="newsletter-contact" href="\/insights\/#subscribe"/);
+  assert.match(consulting,/class="contact-secondary-actions"/);
+  assert.equal((consulting.match(/<a href="\/insights\/">Insights<\/a>/g)||[]).length,2);
   assert.match(fs.readFileSync('dist/insights/index.html','utf8'),/id="subscribe"/);
   const page=fs.readFileSync('dist/insights/test-publication/index.html','utf8');
   assert.match(page,/"@type":"BlogPosting"/);assert.match(page,/aria-current="page">Insights/);
