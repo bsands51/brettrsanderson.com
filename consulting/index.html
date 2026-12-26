@@ -477,15 +477,38 @@
   color: var(--white);
 }
 
-#contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
+/* Email and Copy share one enclosure while retaining independent hit targets. */
+#contact.consulting-contact .contact-actions .contact-email-actions {
+  gap: 0;
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
   background: var(--surface);
-  border-color: var(--line-strong);
+}
+
+#contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
+  min-height: 48px;
+  border: 0;
+  background: var(--surface);
   color: var(--midnight);
+}
+
+#contact.consulting-contact .contact-actions .contact-email-actions .button-dark {
+  border-radius: 4px 0 0 4px;
+}
+
+#contact.consulting-contact .contact-actions .contact-email-actions .copy-email {
+  border-left: 1px solid var(--line-strong);
+  border-radius: 0 4px 4px 0;
+}
+
+#contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email):focus-visible {
+  outline: 2px solid var(--lapis);
+  outline-offset: -3px;
 }
 
 #contact.consulting-contact .contact-actions .contact-email-actions .copy-email.is-copied {
   background: var(--surface-tint);
-  border-color: var(--lapis);
 }
 
 #contact.consulting-contact .contact-secondary-actions {
@@ -521,12 +544,19 @@
 
   #contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email):hover {
     background: var(--surface-tint);
-    border-color: var(--lapis);
     color: var(--midnight);
   }
 }
 
 @media (max-width: 680px) {
+  #contact.consulting-contact .contact-actions .contact-email-actions {
+    min-height: 52px;
+  }
+
+  #contact.consulting-contact .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
+    min-height: 50px;
+  }
+
   #contact.consulting-contact .contact-secondary-actions :is(.newsletter-contact,.linkedin-contact) {
     min-height: 52px;
     padding: 0 10px;
