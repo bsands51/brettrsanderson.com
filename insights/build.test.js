@@ -31,10 +31,16 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   assert.match(consulting,/class="meeting-contact"/);
   assert.match(consulting,/class="newsletter-contact" href="\/insights\/#subscribe"/);
   assert.match(consulting,/class="contact-secondary-actions"/);
-  assert.equal((consulting.match(/<a href="\/insights\/">Insights<\/a>/g)||[]).length,2);
+  for(const p of ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html']) {
+    const source=fs.readFileSync('dist/'+p,'utf8');
+    assert.equal((source.match(/<a href="\/insights\/">Insights<\/a>/g)||[]).length,2);
+  }
   assert.match(fs.readFileSync('dist/insights/index.html','utf8'),/id="subscribe"/);
   const page=fs.readFileSync('dist/insights/test-publication/index.html','utf8');
-  assert.match(page,/"@type":"BlogPosting"/);assert.match(page,/aria-current="page">Insights/);
+  assert.match(page,/"@type":"BlogPosting"/);
+  for(const html of [page,fs.readFileSync('dist/insights/index.html','utf8')]) {
+    assert.equal((html.match(/<a href="\/insights\/" aria-current="page">Insights<\/a>/g)||[]).length,2);
+  }
   assert.match(fs.readFileSync('dist/sitemap.xml','utf8'),/insights\/test-publication\//);
   const rss=fs.readFileSync('dist/insights/rss.xml','utf8');
   assert.match(rss,/insights\/test-publication\//);

@@ -51,7 +51,10 @@ export function parseArticle(text, filename, {verifyAsset=validAsset}={}) {
   return {...m,author:'Brett Sanderson',html,readingTime:Math.max(1,Math.ceil(words/220))};
 }
 const addNav = (fragment,active=false) => {
-  if (/href=["']\/insights\/["']/.test(fragment)) return fragment;
+  const existing=/<a\b[^>]*href=["']\/insights\/["'][^>]*>Insights<\/a>/;
+  if (existing.test(fragment)) {
+    return active ? fragment.replace(existing, a => /aria-current=/.test(a) ? a : a.replace(/>Insights<\/a>$/, ' aria-current="page">Insights</a>')) : fragment;
+  }
   const pattern=/<a\b[^>]*href=["']\/portfolio\/["'][^>]*>Portfolio<\/a>/;
   if (!pattern.test(fragment)) fail('Portfolio navigation anchor missing; cannot insert Insights safely');
   return fragment.replace(pattern, a => a+'\n        <a href="/insights/"'+(active?' aria-current="page"':'')+'>Insights</a>');
