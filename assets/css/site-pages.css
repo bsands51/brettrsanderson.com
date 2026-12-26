@@ -537,7 +537,7 @@
   }
 }
 
-#contact .contact-actions .meeting-contact {
+#contact .contact-actions :is(.meeting-contact,.newsletter-contact) {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -558,7 +558,7 @@
               box-shadow 250ms ease;
 }
 
-#contact .contact-calendar-icon {
+#contact :is(.contact-calendar-icon,.contact-newsletter-icon) {
   display: block;
   width: 20px;
   height: 20px;
@@ -571,10 +571,21 @@
 }
 
 @media (hover: hover) {
-  #contact .contact-actions .meeting-contact:hover {
+  #contact .contact-actions :is(.meeting-contact,.newsletter-contact):hover {
     background: var(--surface-tint);
     border-color: var(--lapis);
     box-shadow: 0 4px 12px rgba(25,33,61,.10);
+  }
+}
+
+/* Internal newsletter link: matching icon, horizontal movement and visible arrow on touch. */
+#contact .newsletter-contact .contact-arrow {
+  display: block;
+}
+
+@media (hover: hover) {
+  #contact .contact-actions .newsletter-contact:hover .contact-arrow {
+    transform: translateX(3px);
   }
 }
 
@@ -597,7 +608,7 @@
   }
 
   #contact .contact-actions .button-dark,
-  #contact .contact-actions .meeting-contact,
+  #contact .contact-actions :is(.meeting-contact,.newsletter-contact),
   #contact .contact-actions .linkedin-contact {
     height: auto;
     min-height: 52px;

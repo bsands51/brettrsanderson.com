@@ -22,6 +22,13 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   fs.writeFileSync(image,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR0sAAAAASUVORK5CYII=','base64'));
   build();
   for(const p of ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html']) assert.deepEqual(fs.readFileSync('dist/'+p),fs.readFileSync(p));
+  for(const p of ['index.html','portfolio/index.html']) {
+    const source=fs.readFileSync('dist/'+p,'utf8');
+    assert.match(source,/class="newsletter-contact" href="\/insights\/#subscribe" aria-label="Subscribe to newsletter"/);
+    assert.doesNotMatch(source,/class="meeting-contact"/);
+  }
+  assert.match(fs.readFileSync('dist/consulting/index.html','utf8'),/class="meeting-contact"/);
+  assert.match(fs.readFileSync('dist/insights/index.html','utf8'),/id="subscribe"/);
   const page=fs.readFileSync('dist/insights/test-publication/index.html','utf8');
   assert.match(page,/"@type":"BlogPosting"/);assert.match(page,/aria-current="page">Insights/);
   assert.match(fs.readFileSync('dist/sitemap.xml','utf8'),/insights\/test-publication\//);
