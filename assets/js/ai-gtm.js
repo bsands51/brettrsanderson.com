@@ -1,6 +1,6 @@
 /* AI GTM system: approved v11. */
 (() => {
-if (!document.querySelector('#ai-system .gtm-system')) return;
+if (!document.querySelector('#ai-gtm-system .gtm-system')) return;
 
 const opticalDiamond=true;
 
