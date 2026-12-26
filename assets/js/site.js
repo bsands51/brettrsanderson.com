@@ -2,30 +2,30 @@ const layerContent = {
   direction: {
 
     label: '01 / Direction',
-    title: 'Strategy starts with human direction.',
+    title: 'Strategy starts with human direction',
     copy: 'Business objectives, market realities, and commercial priorities establish what the GTM system needs to accomplish. Human judgment sets the direction; AI helps accelerate the work that follows.',
-    example: 'Clear priorities, defined objectives, and a focused direction for GTM execution.'
+    example: 'Clear priorities, defined objectives, and a focused direction for GTM execution'
   },
   foundation: {
 
     label: '02 / Context',
-    title: 'Strategic context creates consistency.',
+    title: 'Strategic context creates consistency',
     copy: 'A defined foundation keeps the work anchored to the right positioning, voice, priorities, and standards. AI can accelerate execution because the strategic direction is already clear.',
-    example: 'Consistent positioning, approved messaging, and a reliable source of strategic knowledge.'
+    example: 'Consistent positioning, approved messaging, and a reliable source of strategic knowledge'
   },
   execution: {
 
     label: '03 / Workflows',
-    title: 'Connected workflows turn strategy into useful work.',
+    title: 'Connected workflows turn strategy into useful work',
     copy: 'Repeatable workflows connect different GTM needs, from seller readiness and content development to research and operational follow-through. Each workflow builds on the same strategic foundation rather than operating as a disconnected task.',
-    example: 'Repeatable processes for sales enablement, content, research, and GTM operations.'
+    example: 'Repeatable processes for sales enablement, content, research, and GTM operations'
   },
   activation: {
 
     label: '04 / Activation',
-    title: 'The output has to work in the real world.',
+    title: 'The output has to work in the real world',
     copy: 'The measure is not how much content gets generated. It is whether teams can use the work, tell a consistent story, respond to buyers, and move opportunities forward.',
-    example: 'Usable sales tools, consistent market-facing content, and execution tied to business priorities.'
+    example: 'Usable sales tools, consistent market-facing content, and execution tied to business priorities'
   }
 };
 
@@ -176,7 +176,7 @@ if (copyEmailButton) {
       clearTimeout(copyReset);
       if (label) label.textContent = 'Copied!';
       else copyEmailButton.textContent = 'Copied!';
-      if (status) status.textContent = 'Email address copied.';
+      if (status) status.textContent = 'Email address copied';
       copyEmailButton.classList.add('is-copied');
       copyReset = setTimeout(() => {
         if (label) label.textContent = 'Copy';

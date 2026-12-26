@@ -33,7 +33,7 @@ function roundedRoute(points, radius=6) {
 const examples = [
   {
     title: 'Turn competitive intelligence into actionable insight',
-    copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence.',
+    copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence',
     asset: 'Competitive battlecard',
     items: [
       'Evidence-backed competitive differentiation',
@@ -43,7 +43,7 @@ const examples = [
   },
   {
     title: 'Turn launch strategy into coordinated execution',
-    copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities.',
+    copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities',
     asset: 'Commercial launch plan',
     items: [
       'Target audiences, positioning and commercial objectives',
@@ -53,7 +53,7 @@ const examples = [
   },
   {
     title: 'Equip sellers to communicate value with confidence',
-    copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections.',
+    copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections',
     asset: 'Interactive sales training',
     items: [
       'Buyer scenarios and audience-specific value propositions',
@@ -63,7 +63,7 @@ const examples = [
   },
   {
     title: 'Translate strategic insight into compelling narratives',
-    copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels.',
+    copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels',
     asset: 'Strategic messaging narrative',
     items: [
       'Audience-specific messaging and narrative structure',
@@ -73,7 +73,7 @@ const examples = [
   },
   {
     title: 'Turn operational intelligence into informed decisions',
-    copy: 'Synthesize commercial activity, stakeholder input and market signals into structured insights that help leadership identify priorities, resolve dependencies and maintain alignment across teams.',
+    copy: 'Synthesize commercial activity, stakeholder input and market signals into structured insights that help leadership identify priorities, resolve dependencies and maintain alignment across teams',
     asset: 'Leadership intelligence report',
     items: [
       'Consolidated insights from multiple knowledge sources',
@@ -177,24 +177,24 @@ document.querySelector('#active-path').setAttribute('d',
 
 const feedbackExamples = [
   [
-    'Buyer objections, win/loss insights and changes in the competitive landscape.',
-    'Human review informs updates to differentiation, research priorities and competitive intelligence workflows.'
+    'Buyer objections, win/loss insights and changes in the competitive landscape',
+    'Human review informs updates to differentiation, research priorities and competitive intelligence workflows'
   ],
   [
-    'Readiness gaps, stakeholder feedback, adoption and early commercial performance.',
-    'Reassess launch priorities, positioning, planning frameworks and execution dependencies.'
+    'Readiness gaps, stakeholder feedback, adoption and early commercial performance',
+    'Reassess launch priorities, positioning, planning frameworks and execution dependencies'
   ],
   [
-    'Seller feedback, recurring buyer questions, knowledge retention and resource adoption.',
-    'Refine approved messaging, objection handling, training methodologies and enablement priorities.'
+    'Seller feedback, recurring buyer questions, knowledge retention and resource adoption',
+    'Refine approved messaging, objection handling, training methodologies and enablement priorities'
   ],
   [
-    'Audience engagement, qualitative feedback, editorial review and content performance.',
-    'Refine audience understanding, narrative frameworks, messaging and editorial standards.'
+    'Audience engagement, qualitative feedback, editorial review and content performance',
+    'Refine audience understanding, narrative frameworks, messaging and editorial standards'
   ],
   [
-    'Stakeholder feedback, emerging risks, recurring dependencies and commercial performance.',
-    'Refine knowledge sources, reporting methodologies, prioritization criteria and operational workflows.'
+    'Stakeholder feedback, emerging risks, recurring dependencies and commercial performance',
+    'Refine knowledge sources, reporting methodologies, prioritization criteria and operational workflows'
   ]
 ];
 const cycle=document.querySelector('.gtm-cycle'), circuit=document.querySelector('.gtm-circuit'), system=document.querySelector('.gtm-system');
