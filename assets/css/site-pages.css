@@ -925,6 +925,58 @@
 }
 
 
+/* Primary Email split CTA: joined enclosure on Home and Portfolio only.
+   Consulting retains its separate light treatment. */
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions {
+  gap: 0;
+  min-height: 50px;
+  border: 1px solid var(--midnight);
+  border-radius: 5px;
+  background: var(--midnight);
+}
+
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
+  min-height: 48px;
+  border: 0;
+  background: var(--midnight);
+  color: var(--white);
+}
+
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions .button-dark {
+  border-radius: 4px 0 0 4px;
+}
+
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions .copy-email {
+  border-left: 1px solid rgba(255,255,255,.28);
+  border-radius: 0 4px 4px 0;
+}
+
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email):focus-visible {
+  outline: 2px solid var(--glacier);
+  outline-offset: -3px;
+}
+
+#contact:not(.consulting-contact) .contact-actions .contact-email-actions .copy-email.is-copied {
+  background: var(--lapis);
+}
+
+@media (hover: hover) {
+  #contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email):hover {
+    background: var(--lapis);
+    color: var(--white);
+  }
+}
+
+@media (max-width: 680px) {
+  #contact:not(.consulting-contact) .contact-actions .contact-email-actions {
+    min-height: 52px;
+  }
+
+  #contact:not(.consulting-contact) .contact-actions .contact-email-actions :is(.button-dark,.copy-email) {
+    min-height: 50px;
+  }
+}
+
 /* Global footer: horizontal navigation and a separate credit stack. */
 .site-footer {
   display: grid;
